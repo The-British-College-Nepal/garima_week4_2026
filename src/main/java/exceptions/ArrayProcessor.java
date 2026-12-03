@@ -23,20 +23,13 @@ public class ArrayProcessor {
      * @param a the array for which the length is required.
      * @return the length of the array, or 0 if array is null.
      */
-    public int getArrayLength(Object[] a) {
-        int count = 0;
 
-        try {
-            while (true) {
-                @SuppressWarnings("unused")
-                Object t = a[count];
-                count++;
-            }
-        } catch (Exception e) {
-            // Anti-pattern: do nothing, used to find end of the array.
-            // In practice, this creates massive CPU overhead and masks NullPointerException!
+    public int getArrayLength(Object[] a) {
+        if (a == null) {
+            return 0;
         }
 
-        return count;
+        return a.length;
     }
+
 }
